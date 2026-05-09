@@ -1,0 +1,18 @@
+version: '3.8'
+services:
+  # خدمة قاعدة البيانات
+  mongodb:
+    image: mongo:latest
+    ports:
+      - "27018:27017"
+
+  # خدمة السيرفر (الباك إند)
+  app:
+    build: .
+    ports:
+      - "8080:3000"
+    depends_on:
+      - mongodb
+# في ملف docker-compose.yml
+    environment:
+      - MONGO_URL=mongodb://mongodb:27017/tasksDB
